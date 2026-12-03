@@ -18,3 +18,5 @@ README.html
 ^test.*\.R
 codecov.yml
 examples/
+^man-roxygen$
+^cran-comments\.md$

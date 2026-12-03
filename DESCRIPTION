@@ -75,6 +75,7 @@ Suggests:
     roxygen2,
     showtext,
     Microsoft365R
+Additional_repositories: https://ropensci.r-universe.dev
 SystemRequirements: The function render() requires Pandoc (http://pandoc.org).
   To use PGP/GnuPG encryption requires gpg.
 Encoding: UTF-8

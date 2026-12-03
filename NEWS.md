@@ -1,5 +1,6 @@
 # emayili 0.9.4
 
+* Updated documentation URLs, excluded roxygen templates from source builds, and declared the repository for the optional `gpg` dependency.
 * Fixed address compliance checks with newer TRE regular expression engines.
 * Moved shared MIME parameter documentation into an internal roxygen template.
 
