@@ -1,3 +1,8 @@
+# emayili 0.9.4
+
+* Fixed address compliance checks with newer TRE regular expression engines.
+* Moved shared MIME parameter documentation into an internal roxygen template.
+
 # emayili 0.9.3
 
 * Fixed `multipart/alternative` and `multipart/mixed` MIME contents so that various combinations of content are handled correctly (each of these either with or without an attachment):
