@@ -13,7 +13,7 @@ check_message_body <- function(content) {
 #'
 #' Uses \code{glue::glue()} to evaluate expressions enclosed in brackets as R code.
 #'
-#' @inheritParams mime-parameters
+#' @template mime-parameters
 #' @param msg A message object.
 #'
 #' @return A message object.
