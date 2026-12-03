@@ -1,0 +1,670 @@
+# emayili ![](reference/figures/emayili-hex.png)
+
+[emayili](https://datawookie.github.io/emayili/) is a package for
+sending emails from R. The design goals are:
+
+- works on all manner of SMTP servers and
+- has minimal dependencies (or dependencies which are easily satisfied).
+
+The package name is an adaption of the Zulu word for email, *imeyili*.
+
+The documentation for [emayili](https://datawookie.github.io/emayili/)
+can be found [here](https://datawookie.github.io/emayili/).
+
+Not that I pretend to have many stars on this project, but these plots
+are quite fun.
+
+[![Star History
+Chart](https://api.star-history.com/svg?repos=datawookie/emayili&type=Date)](https://star-history.com/#datawookie/emayili&Date)
+
+## Installation
+
+Get the stable version from
+[CRAN](https://CRAN.R-project.org/package=emayili).
+
+``` r
+
+install.packages("emayili")
+```
+
+Or grab it directly from
+[GitHub](https://github.com/datawookie/emayili).
+
+``` r
+
+# Install from the master branch.
+remotes::install_github("datawookie/emayili")
+# Install from the development branch.
+remotes::install_github("datawookie/emayili", ref = "dev")
+```
+
+## Usage
+
+Load the library.
+
+``` r
+
+library(emayili)
+
+packageVersion("emayili")
+```
+
+``` R
+[1] '0.9.3'
+```
+
+Create a message object.
+
+``` r
+
+email <- envelope()
+```
+
+### Creating a Message
+
+The message has class `envelope`.
+
+``` r
+
+class(email)
+```
+
+``` R
+[1] "envelope"
+```
+
+Add addresses for the sender and recipient.
+
+``` r
+
+email <- email %>%
+  from("alice@yahoo.com") %>%
+  to("bob@google.com") %>%
+  cc("craig@google.com")
+```
+
+There are also
+[`bcc()`](https://datawookie.github.io/emayili/reference/addresses.md)
+and
+[`reply()`](https://datawookie.github.io/emayili/reference/addresses.md)
+functions for setting the `Bcc` and `Reply-To` fields.
+
+You can supply multiple addresses in a variety of formats:
+
+- as a single comma-separated string
+- as separate strings; or
+- as a vector of strings.
+
+``` r
+
+envelope() %>% to("bob@google.com, craig@google.com, erin@gmail.com")
+envelope() %>% to("bob@google.com", "craig@google.com", "erin@gmail.com")
+envelope() %>% to(c("bob@google.com", "craig@google.com", "erin@gmail.com"))
+```
+
+Add a subject.
+
+``` r
+
+email <- email %>% subject("This is a plain text message!")
+```
+
+Add a text body.
+
+``` r
+
+email <- email %>% text("Hello!")
+```
+
+You can use
+[`html()`](https://datawookie.github.io/emayili/reference/html.md) to
+add an HTML body. It accepts either a vector of characters or a
+[`tagList()`](https://rstudio.github.io/htmltools/reference/tagList.html)
+from [htmltools](https://github.com/rstudio/htmltools).
+
+``` r
+
+library(htmltools)
+
+email <- email %>% html(
+  tagList(
+    h2("Hello"),
+    p("World!")
+  )
+)
+```
+
+Add an attachment.
+
+``` r
+
+email <- email %>% attachment("image.jpg")
+```
+
+You can also create the message in a single command:
+
+``` r
+
+email <- envelope(
+  to = "bob@google.com",
+  from = "alice@yahoo.com",
+  subject = "This is a plain text message!",
+  text = "Hello!"
+)
+```
+
+Simply printing a message displays the header information.
+
+``` r
+
+email
+```
+
+``` R
+Date:                         Fri, 07 Feb 2025 04:50:01 GMT
+X-Mailer:                     {emayili}-0.9.3
+MIME-Version:                 1.0
+From:                         alice@yahoo.com
+To:                           bob@google.com
+Cc:                           craig@google.com
+Subject:                      This is a plain text message!
+```
+
+You can identify emails which have been sent using
+[emayili](https://datawookie.github.io/emayili/) by the presence of an
+`X-Mailer` header which includes both the package name and version.
+
+If you want to see the complete MIME object, just convert to a string.
+
+You can also call the [`print()`](https://rdrr.io/r/base/print.html)
+method and specify `details = TRUE`.
+
+### Options
+
+You can set the `envelope.details` option to assert that the details
+should always be printed.
+
+``` r
+
+# Always print envelope details.
+#
+options(envelope.details = TRUE)
+```
+
+By default the results returned by most of the methods are invisible.
+You can make them visible via the `envelope.invisible` (default:
+`TRUE`).
+
+``` r
+
+# Always show envelope.
+#
+options(envelope.invisible = FALSE)
+```
+
+### Interpolating Text
+
+You can use [glue](https://glue.tidyverse.org/) syntax to interpolate
+content into the body of a message.
+
+``` r
+
+name <- "Alice"
+
+envelope() %>%
+  text("Hello {{name}}!")
+```
+
+``` R
+Date:                         Fri, 07 Feb 2025 04:50:01 GMT
+X-Mailer:                     {emayili}-0.9.3
+MIME-Version:                 1.0
+Content-Type:                 text/plain; 
+                              charset=utf-8; 
+                              format=flowed
+Content-Transfer-Encoding:    7bit
+Content-MD5:                  nhjeY5ZYMzru+kSCGUzNKg==
+
+Hello Alice!
+```
+
+### Rendering Markdown
+
+You can render Markdown straight into a message.
+
+Use either plain Markdown.
+
+``` r
+
+envelope() %>%
+  # Render plain Markdown from a character vector.
+  render(
+    "Check out [`{emayili}`](https://cran.r-project.org/package=emayili)."
+  )
+```
+
+``` R
+Date:                         Fri, 07 Feb 2025 04:50:01 GMT
+X-Mailer:                     {emayili}-0.9.3
+MIME-Version:                 1.0
+Content-Type:                 text/html; 
+                              charset=utf-8
+
+<html><body><p>Check out <a href="https://cran.r-project.org/package=emayili"><code>{emayili}</code></a>.</p></body></html>
+```
+
+Or R Markdown.
+
+``` r
+
+envelope() %>%
+  # Render R Markdown from a file.
+  render("message.Rmd")
+```
+
+In both cases the function will accept either a file path or a character
+vector containing Markdown text.
+
+![](reference/figures/screenshot-email-rendered.png)
+
+Interpolation also works with
+[`render()`](https://datawookie.github.io/emayili/reference/render.md).
+
+### Rendered CSS
+
+When you render an R Markdown document the resulting HTML includes CSS
+from three sources:
+
+- [Bootstrap](https://getbootstrap.com/)
+- [highlightjs](https://highlightjs.org/) and
+- [rmarkdown](https://github.com/rstudio/rmarkdown).
+
+You can control which of these propagate to the message using the
+`include_css` parameter which, by default, is set to
+`c("rmd", "bootstrap", "highlight")`.
+
+🚨 *Note:* Gmail doesn’t like the Bootstrap CSS. If you want your
+styling to work on Gmail you should set
+`include_css = c("rmd", "highlight")`.
+
+### Extra CSS
+
+You can insert extra CSS into your rendered messages.
+
+``` r
+
+envelope() %>%
+  render("message.Rmd", css_files = "extra.css")
+```
+
+If you are having trouble getting this to work with Gmail then it might
+be worthwhile taking a look at their [CSS
+support](https://developers.google.com/gmail/design/css).
+
+### Adding an Inline Image
+
+Adding an inline image to an HTML message is possible. There are two
+ways to achieve this.
+
+*1. Base64 Encoding*
+
+First you’ll need to [Base64
+encode](https://en.wikipedia.org/wiki/Base64) the image.
+
+``` r
+
+img_base64 <- base64enc::base64encode("image.jpg")
+```
+
+Then create the HTML message body.
+
+``` r
+
+html_body <- sprintf('<html><body><img src="data:image/jpeg;base64,%s"></body></html>', img_base64)
+```
+
+And finally add it to the email.
+
+``` r
+
+email <- envelope() %>% html(html_body)
+```
+
+*Note:* It’s important that you specify the appropriate media type
+(`image/jpeg` for JPEG and `image/png` for PNG).
+
+*2. Using a CID*
+
+Unfortunately some mail clients (like Gmail) will not display Base64
+encoded images. In this case using a CID is a working alternative.
+
+First create the message body which references an image by CID.
+
+``` r
+
+html_body <- '<html><body><img src="cid:image"></body></html>'
+```
+
+Then attach the image and specify the `cid` argument.
+
+``` r
+
+email <- envelope() %>%
+  html(html_body) %>%
+  attachment(path = "image.jpg", cid = "image")
+```
+
+### Create a Server Object
+
+Create a SMTP server object.
+
+``` r
+
+smtp <- server(
+  host = "smtp.gmail.com",
+  port = 465,
+  username = "bob@gmail.com",
+  password = "bd40ef6d4a9413de9c1318a65cbae5d7"
+)
+```
+
+It’s bad practice to include credentials in a script. A better approach
+would be to keep the credentials in your `.Renviron` file.
+
+``` R
+GMAIL_USERNAME="bob@gmail.com"
+GMAIL_PASSWORD="bd40ef6d4a9413de9c1318a65cbae5d7"
+```
+
+You can then pull these variables into R using
+[`Sys.getenv()`](https://rdrr.io/r/base/Sys.getenv.html) and then create
+the server object.
+
+``` r
+
+smtp <- server(
+  host = "smtp.gmail.com",
+  port = 465,
+  username = Sys.getenv("GMAIL_USERNAME"),
+  password = Sys.getenv("GMAIL_PASSWORD")
+)
+```
+
+If you’re trying to send email with a host that uses the STARTTLS
+security protocol (like Gmail, Yahoo! or AOL), then it will most
+probably be blocked due to insufficient security. In order to circumvent
+this, you can grant access to less secure apps. See the links below for
+specifics:
+
+- [Gmail](https://myaccount.google.com/security)
+- [Yahoo!](https://login.yahoo.com/account/security) and
+- [AOL](https://login.aol.com/account/security).
+
+Gmail has recently changed their authentication procedure. If you are
+having trouble connecting to the Gmail SMTP server then take a look at
+[this](https://datawookie.dev/blog/2022/03/updated-gmail-authentication/).
+
+### Sending a Message
+
+Send the message.
+
+``` r
+
+smtp(email, verbose = TRUE)
+```
+
+To see the guts of the message as passed to the SMTP server:
+
+``` r
+
+print(email, details = TRUE)
+```
+
+### Encryption
+
+Both transport-level encryption and end-to-end [email
+encryption](https://en.wikipedia.org/wiki/Email_encryption) are
+supported. An SMTP connection can be initiated on port 465 (SMTPS, see
+[RFC 8314](https://www.rfc-editor.org/rfc/rfc8314)) or 587 (SMTP-MSA,
+see [RFC 6409](https://www.rfc-editor.org/rfc/rfc6409)), enabling
+transport-level encryption. Public-key cryptography (via GnuPG) can be
+used to sign and/or encrypt message contents for end-to-end encryption.
+
+## Standards Documents
+
+The following (draft) standards documents relate to emails:
+
+- [RFC 2822](https://www.rfc-editor.org/rfc/rfc2822) — Internet Message
+  Format
+- [RFC 5321](https://www.rfc-editor.org/rfc/rfc5321) — Simple Mail
+  Transfer Protocol
+- [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322) — Internet Message
+  Format
+- [RFC 6854](https://www.rfc-editor.org/rfc/rfc6854) — an update to RFC
+  5322. 
+
+## Similar Packages
+
+There is a selection of other R packages which also send emails:
+
+- [blastula](https://cran.r-project.org/package=blastula)
+- [blatr](https://cran.r-project.org/package=blatr) (Windows)
+- [gmailr](https://cran.r-project.org/package=gmailr)
+- [mail](https://cran.r-project.org/package=mail)
+- [mailR](https://cran.r-project.org/package=mailR)
+- [sendmailR](https://cran.r-project.org/package=sendmailR)
+- [ponyexpress](https://github.com/ropensci-archive/ponyexpress)
+
+## Blog Posts
+
+|  |  |
+|----|----|
+| ![](https://datawookie.dev/blog/2021/10/emayili-support-for-gmail-sendgrid-mailgun/featured.jpg) | [Support for Gmail, SendGrid & Mailgun](https://datawookie.dev/blog/2021/10/emayili-support-for-gmail-sendgrid-mailgun/) |
+| ![](https://datawookie.dev/blog/2021/10/emayili-message-precedence/featured.jpg) | [Message Precedence](https://datawookie.dev/blog/2021/10/emayili-message-precedence/) |
+| ![](https://datawookie.dev/blog/2021/10/emayili-message-integrity/featured.jpg) | [Message Integrity](https://datawookie.dev/blog/2021/10/emayili-message-integrity/) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-right-to-left/featured.jpg) | [Right-to-Left](https://datawookie.dev/blog/2021/09/emayili-right-to-left/) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-styling-figures/featured.jpg) | [Styling Figures](https://datawookie.dev/blog/2021/09/emayili-styling-figures/) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-managing-css/featured.jpg) | [Managing CSS](https://datawookie.dev/blog/2021/09/emayili-managing-css/) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-r-markdown-parameters/featured.jpg) | [R Markdown Parameters](https://datawookie.dev/blog/2021/09/emayili-r-markdown-parameters/) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-rendering-r-markdown/featured.jpg) | [Rendering R Markdown](https://datawookie.dev/blog/2021/09/emayili-rendering-r-markdown/) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-rendering-plain-markdown/featured.jpg) | [Rendering Plain Markdown](https://datawookie.dev/blog/2021/09/emayili-rendering-plain-markdown) |
+| ![](https://datawookie.dev/blog/2021/09/emayili-interpolating-message-content/featured.jpg) | [Interpolating Message Content](https://datawookie.dev/blog/2021/09/emayili-interpolating-message-content) |
+| ![](https://datawookie.dev/blog/2021/08/emayili-rudimentary-email-address-validation/featured.jpg) | [Rudimentary Email Address Validation](https://datawookie.dev/blog/2021/08/emayili-rudimentary-email-address-validation) |
+| ![](https://datawookie.dev/blog/2022/03/updated-gmail-authentication/featured.jpg) | [Updated Gmail Authentication](https://datawookie.dev/blog/2022/03/updated-gmail-authentication/) |
+
+## Developer Notes
+
+### Code Coverage
+
+You can find the test coverage report at
+[Codecov](https://app.codecov.io/gh/datawookie/emayili). For development
+purposes it’s more convenient to use the
+[`{covr}`](https://cran.r-project.org/package=covr) package.
+
+Generate a coverage report.
+
+``` r
+
+library(covr)
+
+# Tests that are skipped on CRAN should still be included in coverage report.
+#
+Sys.setenv(NOT_CRAN = "true")
+
+report()
+```
+
+Calculate test coverage.
+
+``` r
+
+coverage <- package_coverage()
+```
+
+Coverage statistics as a data frame.
+
+``` r
+
+as.data.frame(coverage)
+```
+
+Show lines without coverage.
+
+``` r
+
+zero_coverage(coverage)
+```
+
+### Checks
+
+Check spelling.
+
+``` r
+
+spelling::spell_check_package()
+```
+
+Quick local checks.
+
+``` r
+
+devtools::check()
+```
+
+Remote checks (take longer but more thorough).
+
+``` r
+
+devtools::check_win_devel()
+
+# Check for a specific platform.
+#
+rhub::check(platform = "debian-gcc-devel")
+rhub::check_on_windows(check_args = "--force-multiarch")
+rhub::check_on_solaris()
+
+# Check on a bunch of platforms.
+#
+rhub::check_for_cran()
+
+# Check on important platforms.
+#
+rhub::check_for_cran(platforms = c(
+  "debian-gcc-release",
+  "ubuntu-gcc-release",
+  "macos-m1-bigsur-release",
+  "windows-x86_64-release",
+  NULL
+))
+```
+
+# Package index
+
+## All functions
+
+- [`address()`](https://datawookie.github.io/emayili/reference/address.md)
+  : Email Address
+- [`to()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  [`cc()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  [`bcc()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  [`from()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  [`reply()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  [`return_path()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  [`sender()`](https://datawookie.github.io/emayili/reference/addresses.md)
+  : Add address fields to message
+- [`after(`*`<envelope>`*`)`](https://datawookie.github.io/emayili/reference/after.envelope.md)
+  : Append children to message
+- [`as.address()`](https://datawookie.github.io/emayili/reference/as.address.md)
+  : Create an address object
+- [`as.character(`*`<MIME>`*`)`](https://datawookie.github.io/emayili/reference/as.character.MIME.md)
+  : Convert MIME object to character vector
+- [`as.character(`*`<address>`*`)`](https://datawookie.github.io/emayili/reference/as.character.address.md)
+  : Convert address object to character
+- [`as.character(`*`<envelope>`*`)`](https://datawookie.github.io/emayili/reference/as.character.envelope.md)
+  : Create formatted message.
+- [`as.character(`*`<header>`*`)`](https://datawookie.github.io/emayili/reference/as.character.header.md)
+  : Create formatted header.
+- [`attachment()`](https://datawookie.github.io/emayili/reference/attachment.md)
+  : Add attachments to a message object
+- [`c(`*`<address>`*`)`](https://datawookie.github.io/emayili/reference/c.address.md)
+  : Concatenate address objects
+- [`cleave()`](https://datawookie.github.io/emayili/reference/cleave.md)
+  : Split a compound address object
+- [`comments()`](https://datawookie.github.io/emayili/reference/comments.md)
+  : Add or query comments of message.
+- [`compare()`](https://datawookie.github.io/emayili/reference/compare.md)
+  : Compare vectors
+- [`compliant()`](https://datawookie.github.io/emayili/reference/compliant.md)
+  : Tests whether an email address is syntactically correct
+- [`expires()`](https://datawookie.github.io/emayili/reference/cutoff.md)
+  [`replyby()`](https://datawookie.github.io/emayili/reference/cutoff.md)
+  : Set or query message expiry or reply-by time
+- [`display()`](https://datawookie.github.io/emayili/reference/display.md)
+  : Extract display name
+- [`domain()`](https://datawookie.github.io/emayili/reference/domain.md)
+  : Extract domain of email address
+- [`encrypt()`](https://datawookie.github.io/emayili/reference/encrypt.md)
+  [`signature()`](https://datawookie.github.io/emayili/reference/encrypt.md)
+  : Encrypt or sign a message
+- [`envelope()`](https://datawookie.github.io/emayili/reference/envelope.md)
+  : Create a message.
+- [`format(`*`<address>`*`)`](https://datawookie.github.io/emayili/reference/format.address.md)
+  : Encode email addresses in a common format
+- [`html()`](https://datawookie.github.io/emayili/reference/html.md) :
+  Add an HTML body to a message object.
+- [`id()`](https://datawookie.github.io/emayili/reference/id.md) : Set
+  message ID.
+- [`keywords()`](https://datawookie.github.io/emayili/reference/keywords.md)
+  : Add or query keywords of message.
+- [`length(`*`<address>`*`)`](https://datawookie.github.io/emayili/reference/length.address.md)
+  : Length of address object
+- [`local()`](https://datawookie.github.io/emayili/reference/local.md) :
+  Extract local part of email address
+- [`message_id()`](https://datawookie.github.io/emayili/reference/message_id.md)
+  : Create a message ID
+- [`normalise()`](https://datawookie.github.io/emayili/reference/normalise.md)
+  : Normalise email address
+- [`parties()`](https://datawookie.github.io/emayili/reference/parties.md)
+  : Extract sender and recipient(s)
+- [`priority()`](https://datawookie.github.io/emayili/reference/precedence.md)
+  [`importance()`](https://datawookie.github.io/emayili/reference/precedence.md)
+  : Add fields for message importance and priority
+- [`print(`*`<address>`*`)`](https://datawookie.github.io/emayili/reference/print.address.md)
+  : Print an address object
+- [`print(`*`<envelope>`*`)`](https://datawookie.github.io/emayili/reference/print.envelope.md)
+  : Print a message object
+- [`qp_encode()`](https://datawookie.github.io/emayili/reference/qp.md)
+  [`qp_decode()`](https://datawookie.github.io/emayili/reference/qp.md)
+  : Quoted-Printable encoding
+- [`raw()`](https://datawookie.github.io/emayili/reference/raw.md) :
+  Extract raw email address
+- [`request_receipt_read()`](https://datawookie.github.io/emayili/reference/receipt.md)
+  [`request_receipt_delivery()`](https://datawookie.github.io/emayili/reference/receipt.md)
+  : Request read or delivery receipts
+- [`render()`](https://datawookie.github.io/emayili/reference/render.md)
+  : Render Markdown into email
+- [`inreplyto()`](https://datawookie.github.io/emayili/reference/response.md)
+  [`references()`](https://datawookie.github.io/emayili/reference/response.md)
+  : Add In-Reply-To and References header fields
+- [`sensitivity()`](https://datawookie.github.io/emayili/reference/sensitivity.md)
+  : Set or query message sensitivity
+- [`server()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`gmail()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`sendgrid()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`mailgun()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`sendinblue()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`mailersend()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`mailfence()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`zeptomail()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`smtpbucket()`](https://datawookie.github.io/emayili/reference/server.md)
+  [`mailtrap()`](https://datawookie.github.io/emayili/reference/server.md)
+  : Create a SMTP server object.
+- [`subject()`](https://datawookie.github.io/emayili/reference/subject.md)
+  : Add or query subject of message.
+- [`template()`](https://datawookie.github.io/emayili/reference/template.md)
+  : Add message body from template
+- [`text()`](https://datawookie.github.io/emayili/reference/text.md) :
+  Add a text body to a message.
+- [`validate()`](https://datawookie.github.io/emayili/reference/validate.md)
+  : Validate email address
+
