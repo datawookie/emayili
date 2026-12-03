@@ -57,8 +57,8 @@ write.csv(mtcars, path_mtcars)
 png(path_scatter)
 plot(1:10)
 dev.off()
-#> agg_record_194a22769c4 
-#>                      2 
+#> agg_record_1b40792d1171 
+#>                       2 
 
 msg <- envelope() %>%
   attachment(path_mtcars) %>%

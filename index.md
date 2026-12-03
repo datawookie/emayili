@@ -15,7 +15,7 @@ Not that I pretend to have many stars on this project, but these plots
 are quite fun.
 
 [![Star History
-Chart](https://api.star-history.com/svg?repos=datawookie/emayili&type=Date)](https://star-history.com/#datawookie/emayili&Date)
+Chart](https://api.star-history.com/svg?repos=datawookie/emayili&type=Date)](https://www.star-history.com/#datawookie/emayili&Date)
 
 ## Installation
 
@@ -390,15 +390,13 @@ smtp <- server(
 )
 ```
 
-If you’re trying to send email with a host that uses the STARTTLS
-security protocol (like Gmail, Yahoo! or AOL), then it will most
-probably be blocked due to insufficient security. In order to circumvent
-this, you can grant access to less secure apps. See the links below for
-specifics:
+SMTP providers may require an app password instead of your regular
+account password. See your provider’s documentation for authentication
+requirements:
 
 - [Gmail](https://myaccount.google.com/security)
-- [Yahoo!](https://login.yahoo.com/account/security) and
-- [AOL](https://login.aol.com/account/security).
+- [Yahoo!](https://help.yahoo.com/kb/SLN15241.html) and
+- [AOL](https://help.aol.com/articles/create-and-manage-app-password).
 
 Gmail has recently changed their authentication procedure. If you are
 having trouble connecting to the Gmail SMTP server then take a look at
@@ -425,22 +423,34 @@ print(email, details = TRUE)
 Both transport-level encryption and end-to-end [email
 encryption](https://en.wikipedia.org/wiki/Email_encryption) are
 supported. An SMTP connection can be initiated on port 465 (SMTPS, see
-[RFC 8314](https://www.rfc-editor.org/rfc/rfc8314)) or 587 (SMTP-MSA,
-see [RFC 6409](https://www.rfc-editor.org/rfc/rfc6409)), enabling
+[RFC 8314](https://www.rfc-editor.org/info/rfc8314/)) or 587 (SMTP-MSA,
+see [RFC 6409](https://www.rfc-editor.org/info/rfc6409/)), enabling
 transport-level encryption. Public-key cryptography (via GnuPG) can be
 used to sign and/or encrypt message contents for end-to-end encryption.
+
+End-to-end encryption requires the optional `{gpg}` package, available
+from rOpenSci’s R-universe repository:
+
+``` r
+
+install.packages(
+  "gpg",
+  repos = c("https://ropensci.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 ## Standards Documents
 
 The following (draft) standards documents relate to emails:
 
-- [RFC 2822](https://www.rfc-editor.org/rfc/rfc2822) — Internet Message
-  Format
-- [RFC 5321](https://www.rfc-editor.org/rfc/rfc5321) — Simple Mail
+- [RFC 2822](https://www.rfc-editor.org/info/rfc2822/) — Internet
+  Message Format
+- [RFC 5321](https://www.rfc-editor.org/info/rfc5321/) — Simple Mail
   Transfer Protocol
-- [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322) — Internet Message
-  Format
-- [RFC 6854](https://www.rfc-editor.org/rfc/rfc6854) — an update to RFC
+- [RFC 5322](https://www.rfc-editor.org/info/rfc5322/) — Internet
+  Message Format
+- [RFC 6854](https://www.rfc-editor.org/info/rfc6854/) — an update to
+  RFC
   5322. 
 
 ## Similar Packages
@@ -467,9 +477,9 @@ There is a selection of other R packages which also send emails:
 | ![](https://datawookie.dev/blog/2021/09/emayili-managing-css/featured.jpg) | [Managing CSS](https://datawookie.dev/blog/2021/09/emayili-managing-css/) |
 | ![](https://datawookie.dev/blog/2021/09/emayili-r-markdown-parameters/featured.jpg) | [R Markdown Parameters](https://datawookie.dev/blog/2021/09/emayili-r-markdown-parameters/) |
 | ![](https://datawookie.dev/blog/2021/09/emayili-rendering-r-markdown/featured.jpg) | [Rendering R Markdown](https://datawookie.dev/blog/2021/09/emayili-rendering-r-markdown/) |
-| ![](https://datawookie.dev/blog/2021/09/emayili-rendering-plain-markdown/featured.jpg) | [Rendering Plain Markdown](https://datawookie.dev/blog/2021/09/emayili-rendering-plain-markdown) |
-| ![](https://datawookie.dev/blog/2021/09/emayili-interpolating-message-content/featured.jpg) | [Interpolating Message Content](https://datawookie.dev/blog/2021/09/emayili-interpolating-message-content) |
-| ![](https://datawookie.dev/blog/2021/08/emayili-rudimentary-email-address-validation/featured.jpg) | [Rudimentary Email Address Validation](https://datawookie.dev/blog/2021/08/emayili-rudimentary-email-address-validation) |
+| ![](https://datawookie.dev/blog/2021-09-10-emayili-rendering-plain-markdown/featured.jpg) | [Rendering Plain Markdown](https://datawookie.dev/blog/2021-09-10-emayili-rendering-plain-markdown/) |
+| ![](https://datawookie.dev/blog/2021-09-03-emayili-interpolating-message-content/featured.jpg) | [Interpolating Message Content](https://datawookie.dev/blog/2021-09-03-emayili-interpolating-message-content/) |
+| ![](https://datawookie.dev/blog/2021-08-21-emayili-rudimentary-email-address-validation/featured.jpg) | [Rudimentary Email Address Validation](https://datawookie.dev/blog/2021-08-21-emayili-rudimentary-email-address-validation/) |
 | ![](https://datawookie.dev/blog/2022/03/updated-gmail-authentication/featured.jpg) | [Updated Gmail Authentication](https://datawookie.dev/blog/2022/03/updated-gmail-authentication/) |
 
 ## Developer Notes

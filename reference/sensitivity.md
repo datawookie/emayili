@@ -1,7 +1,7 @@
 # Set or query message sensitivity
 
 Manipulate the `Sensitivity` field as specified in [RFC
-2156](https://www.ietf.org/rfc/rfc2156.txt).
+2156](https://www.rfc-editor.org/rfc/rfc2156.txt).
 
 ## Usage
 

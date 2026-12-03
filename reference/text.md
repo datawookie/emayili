@@ -77,7 +77,7 @@ A message object.
 ## Details
 
 The `text/plain` format is described in [RFC
-2646](https://www.ietf.org/rfc/rfc2646.txt).
+2646](https://www.rfc-editor.org/rfc/rfc2646.txt).
 
 Uses [`glue::glue()`](https://glue.tidyverse.org/reference/glue.html) to
 evaluate expressions enclosed in brackets as R code.
@@ -98,7 +98,7 @@ name <- "Alice"
 msg <- envelope() %>% text("Hello {name}.")
 
 print(msg, details = TRUE)
-#> Date:                         Thu, 03 Dec 2026 07:20:27 GMT
+#> Date:                         Thu, 03 Dec 2026 11:58:32 GMT
 #> X-Mailer:                     {emayili}-0.9.4
 #> MIME-Version:                 1.0
 #> Content-Type:                 text/plain; 

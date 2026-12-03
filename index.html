@@ -67,7 +67,7 @@
 <p>The package name is an adaption of the Zulu word for email, <em>imeyili</em>.</p>
 <p>The documentation for <a href="https://datawookie.github.io/emayili/">emayili</a> can be found <a href="https://datawookie.github.io/emayili/">here</a>.</p>
 <p>Not that I pretend to have many stars on this project, but these plots are quite fun.</p>
-<p><a href="https://star-history.com/#datawookie/emayili&amp;Date" class="external-link"><img src="https://api.star-history.com/svg?repos=datawookie/emayili&amp;type=Date" alt="Star History Chart"></a></p>
+<p><a href="https://www.star-history.com/#datawookie/emayili&amp;Date" class="external-link"><img src="https://api.star-history.com/svg?repos=datawookie/emayili&amp;type=Date" alt="Star History Chart"></a></p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -290,13 +290,13 @@
 <span>  username <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"GMAIL_USERNAME"</span><span class="op">)</span>,</span>
 <span>  password <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"GMAIL_PASSWORD"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>If you’re trying to send email with a host that uses the STARTTLS security protocol (like Gmail, Yahoo! or AOL), then it will most probably be blocked due to insufficient security. In order to circumvent this, you can grant access to less secure apps. See the links below for specifics:</p>
+<p>SMTP providers may require an app password instead of your regular account password. See your provider’s documentation for authentication requirements:</p>
 <ul>
 <li><a href="https://myaccount.google.com/security" class="external-link">Gmail</a></li>
 <li>
-<a href="https://login.yahoo.com/account/security" class="external-link">Yahoo!</a> and</li>
+<a href="https://help.yahoo.com/kb/SLN15241.html" class="external-link">Yahoo!</a> and</li>
 <li>
-<a href="https://login.aol.com/account/security" class="external-link">AOL</a>.</li>
+<a href="https://help.aol.com/articles/create-and-manage-app-password" class="external-link">AOL</a>.</li>
 </ul>
 <p>Gmail has recently changed their authentication procedure. If you are having trouble connecting to the Gmail SMTP server then take a look at <a href="https://datawookie.dev/blog/2022/03/updated-gmail-authentication/" class="external-link">this</a>.</p>
 </div>
@@ -313,7 +313,13 @@
 <div class="section level3">
 <h3 id="encryption">Encryption<a class="anchor" aria-label="anchor" href="#encryption"></a>
 </h3>
-<p>Both transport-level encryption and end-to-end <a href="https://en.wikipedia.org/wiki/Email_encryption" class="external-link">email encryption</a> are supported. An SMTP connection can be initiated on port 465 (SMTPS, see <a href="https://www.rfc-editor.org/rfc/rfc8314" class="external-link">RFC 8314</a>) or 587 (SMTP-MSA, see <a href="https://www.rfc-editor.org/rfc/rfc6409" class="external-link">RFC 6409</a>), enabling transport-level encryption. Public-key cryptography (via GnuPG) can be used to sign and/or encrypt message contents for end-to-end encryption.</p>
+<p>Both transport-level encryption and end-to-end <a href="https://en.wikipedia.org/wiki/Email_encryption" class="external-link">email encryption</a> are supported. An SMTP connection can be initiated on port 465 (SMTPS, see <a href="https://www.rfc-editor.org/info/rfc8314/" class="external-link">RFC 8314</a>) or 587 (SMTP-MSA, see <a href="https://www.rfc-editor.org/info/rfc6409/" class="external-link">RFC 6409</a>), enabling transport-level encryption. Public-key cryptography (via GnuPG) can be used to sign and/or encrypt message contents for end-to-end encryption.</p>
+<p>End-to-end encryption requires the optional <code>{gpg}</code> package, available from rOpenSci’s R-universe repository:</p>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="st">"gpg"</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://ropensci.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -322,13 +328,13 @@
 <p>The following (draft) standards documents relate to emails:</p>
 <ul>
 <li>
-<a href="https://www.rfc-editor.org/rfc/rfc2822" class="external-link">RFC 2822</a> — Internet Message Format</li>
+<a href="https://www.rfc-editor.org/info/rfc2822/" class="external-link">RFC 2822</a> — Internet Message Format</li>
 <li>
-<a href="https://www.rfc-editor.org/rfc/rfc5321" class="external-link">RFC 5321</a> — Simple Mail Transfer Protocol</li>
+<a href="https://www.rfc-editor.org/info/rfc5321/" class="external-link">RFC 5321</a> — Simple Mail Transfer Protocol</li>
 <li>
-<a href="https://www.rfc-editor.org/rfc/rfc5322" class="external-link">RFC 5322</a> — Internet Message Format</li>
+<a href="https://www.rfc-editor.org/info/rfc5322/" class="external-link">RFC 5322</a> — Internet Message Format</li>
 <li>
-<a href="https://www.rfc-editor.org/rfc/rfc6854" class="external-link">RFC 6854</a> — an update to RFC
+<a href="https://www.rfc-editor.org/info/rfc6854/" class="external-link">RFC 6854</a> — an update to RFC
 <ol start="5322" style="list-style-type: decimal"><li>
 </li></ol>
 </li>
@@ -419,26 +425,26 @@
 </tr>
 <tr>
 <td>
-<img src="https://datawookie.dev/blog/2021/09/emayili-rendering-plain-markdown/featured.jpg" width="100px">
+<img src="https://datawookie.dev/blog/2021-09-10-emayili-rendering-plain-markdown/featured.jpg" width="100px">
 </td>
 <td>
-<a href="https://datawookie.dev/blog/2021/09/emayili-rendering-plain-markdown" class="external-link">Rendering Plain Markdown</a>
-</td>
-</tr>
-<tr>
-<td>
-<img src="https://datawookie.dev/blog/2021/09/emayili-interpolating-message-content/featured.jpg" width="100px">
-</td>
-<td>
-<a href="https://datawookie.dev/blog/2021/09/emayili-interpolating-message-content" class="external-link">Interpolating Message Content</a>
+<a href="https://datawookie.dev/blog/2021-09-10-emayili-rendering-plain-markdown/" class="external-link">Rendering Plain Markdown</a>
 </td>
 </tr>
 <tr>
 <td>
-<img src="https://datawookie.dev/blog/2021/08/emayili-rudimentary-email-address-validation/featured.jpg" width="100px">
+<img src="https://datawookie.dev/blog/2021-09-03-emayili-interpolating-message-content/featured.jpg" width="100px">
 </td>
 <td>
-<a href="https://datawookie.dev/blog/2021/08/emayili-rudimentary-email-address-validation" class="external-link">Rudimentary Email Address Validation</a>
+<a href="https://datawookie.dev/blog/2021-09-03-emayili-interpolating-message-content/" class="external-link">Interpolating Message Content</a>
+</td>
+</tr>
+<tr>
+<td>
+<img src="https://datawookie.dev/blog/2021-08-21-emayili-rudimentary-email-address-validation/featured.jpg" width="100px">
+</td>
+<td>
+<a href="https://datawookie.dev/blog/2021-08-21-emayili-rudimentary-email-address-validation/" class="external-link">Rudimentary Email Address Validation</a>
 </td>
 </tr>
 <tr>
@@ -459,7 +465,7 @@
 </h3>
 <p>You can find the test coverage report at <a href="https://app.codecov.io/gh/datawookie/emayili" class="external-link">Codecov</a>. For development purposes it’s more convenient to use the <a href="https://cran.r-project.org/package=covr" class="external-link"><code>{covr}</code></a> package.</p>
 <p>Generate a coverage report.</p>
-<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://covr.r-lib.org" class="external-link">covr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Tests that are skipped on CRAN should still be included in coverage report.</span></span>
@@ -468,26 +474,26 @@
 <span></span>
 <span><span class="fu">report</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Calculate test coverage.</p>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu">package_coverage</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Coverage statistics as a data frame.</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span></span></code></pre></div>
 <p>Show lines without coverage.</p>
-<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">zero_coverage</span><span class="op">(</span><span class="va">coverage</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="checks">Checks<a class="anchor" aria-label="anchor" href="#checks"></a>
 </h3>
 <p>Check spelling.</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">spelling</span><span class="fu">::</span><span class="fu">spell_check_package</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Quick local checks.</p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>Remote checks (take longer but more thorough).</p>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check_win_devel</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Check for a specific platform.</span></span>

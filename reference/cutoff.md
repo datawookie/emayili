@@ -32,7 +32,7 @@ A message object.
 ## Details
 
 Manipulate the `Expires` and `Reply-By` fields as specified in [RFC
-2156](https://www.ietf.org/rfc/rfc2156.txt).
+2156](https://www.rfc-editor.org/rfc/rfc2156.txt).
 
 ## Examples
 
