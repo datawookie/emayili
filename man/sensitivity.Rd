@@ -15,7 +15,7 @@ sensitivity(msg, sensitivity = NULL)
 A message object.
 }
 \description{
-Manipulate the \code{Sensitivity} field as specified in \href{https://www.ietf.org/rfc/rfc2156.txt}{RFC 2156}.
+Manipulate the \code{Sensitivity} field as specified in \href{https://www.rfc-editor.org/rfc/rfc2156.txt}{RFC 2156}.
 }
 \examples{
 # Not sensitive.

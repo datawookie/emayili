@@ -9,7 +9,7 @@ check_message_body <- function(content) {
 #' Add \code{text/plain} content to a message.
 #'
 #' The \code{text/plain} format is
-#' described in \href{https://www.ietf.org/rfc/rfc2646.txt}{RFC 2646}.
+#' described in \href{https://www.rfc-editor.org/rfc/rfc2646.txt}{RFC 2646}.
 #'
 #' Uses \code{glue::glue()} to evaluate expressions enclosed in brackets as R code.
 #'

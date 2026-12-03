@@ -2,7 +2,7 @@ LEVELS_SENSITIVITY <- c("personal", "private", "company-confidential")
 
 #' Set or query message sensitivity
 #'
-#' Manipulate the \code{Sensitivity} field as specified in \href{https://www.ietf.org/rfc/rfc2156.txt}{RFC 2156}.
+#' Manipulate the \code{Sensitivity} field as specified in \href{https://www.rfc-editor.org/rfc/rfc2156.txt}{RFC 2156}.
 #'
 #' @param msg A message object.
 #' @param sensitivity Sensitivity level. One of \code{"personal"}, \code{"private"}, or \code{"company-confidential"}.
