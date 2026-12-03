@@ -1,5 +1,12 @@
 # Changelog
 
+## emayili 0.9.4
+
+- Fixed address compliance checks with newer TRE regular expression
+  engines.
+- Moved shared MIME parameter documentation into an internal roxygen
+  template.
+
 ## emayili 0.9.3
 
 CRAN release: 2025-02-07

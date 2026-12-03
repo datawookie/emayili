@@ -98,8 +98,8 @@ name <- "Alice"
 msg <- envelope() %>% text("Hello {name}.")
 
 print(msg, details = TRUE)
-#> Date:                         Thu, 03 Dec 2026 07:17:15 GMT
-#> X-Mailer:                     {emayili}-0.9.3
+#> Date:                         Thu, 03 Dec 2026 07:20:27 GMT
+#> X-Mailer:                     {emayili}-0.9.4
 #> MIME-Version:                 1.0
 #> Content-Type:                 text/plain; 
 #>                               charset=utf-8; 

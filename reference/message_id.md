@@ -22,7 +22,7 @@ A message ID.
 
 ``` r
 message_id()
-#> [1] "20261203071711-bABKKu3B84@mail.gmail.com"
+#> [1] "20261203072022-bABKKu3B84@mail.gmail.com"
 message_id("example.com")
-#> [1] "20261203071711-4nec1ZSGZG@example.com"
+#> [1] "20261203072022-4nec1ZSGZG@example.com"
 ```
