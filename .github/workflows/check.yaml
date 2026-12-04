@@ -25,6 +25,9 @@ jobs:
 
   coverage:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
     env:
       # Tests that are skip_on_cran() still included in coverage report.
       NOT_CRAN: true
@@ -42,9 +45,26 @@ jobs:
       - name: Install package
         run: |
           R CMD INSTALL .
-      - name: Coverage upload
+      - name: Generate coverage report
         run: |
-          Rscript -e 'covr::codecov(token="${{ secrets.CODECOV_TOKEN }}")'
+          coverage <- covr::package_coverage()
+          covr::to_cobertura(coverage, filename = "coverage.xml")
+        shell: Rscript {0}
+
+      - name: Save coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          files: coverage.xml
+          disable_search: true
+          use_oidc: true
+          fail_ci_if_error: true
 
   check:
     runs-on: ${{ matrix.config.os }}
