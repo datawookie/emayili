@@ -129,7 +129,7 @@ envelope(
   subject = "Hiya!",
   text = "Hi Bob, how are you?"
 )
-#> Date:                         Thu, 03 Dec 2026 11:58:26 GMT
+#> Date:                         Fri, 04 Dec 2026 15:18:40 GMT
 #> X-Mailer:                     {emayili}-0.9.4
 #> MIME-Version:                 1.0
 #> To:                           bob@gmail.com

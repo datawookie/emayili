@@ -2,6 +2,8 @@
 
 ## emayili 0.9.4
 
+CRAN release: 2026-12-03
+
 - Updated documentation URLs, excluded roxygen templates from source
   builds, and declared the repository for the optional `gpg` dependency.
 - Fixed address compliance checks with newer TRE regular expression
