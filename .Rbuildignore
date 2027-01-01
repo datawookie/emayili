@@ -15,7 +15,7 @@ README.html
 ^emayili.*\.tgz$
 ^emayili\.Rcheck$
 ^pkgdown$
-^test.*\.R
+^test\.R$
 codecov.yml
 examples/
 ^man-roxygen$

@@ -154,5 +154,7 @@ test_that("send: MailerSend", {
 # SMTP BUCKET ------------------------------------------------------------------
 
 test_that("send: SMTP Bucket", {
+  skip_on_cran()
+  skip_on_ci()
   expect_error(smtp_smtpbucket(msg %>% subject("{emayili} test (SMTP Bucket)")), NA)
 })
