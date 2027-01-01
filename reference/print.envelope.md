@@ -30,11 +30,11 @@ print(x, details = NA, ...)
 msg <- envelope() %>% text("Hello, World!")
 
 print(msg)
-#> Date:                         Fri, 01 Jan 2027 07:16:37 GMT
+#> Date:                         Fri, 01 Jan 2027 07:22:44 GMT
 #> X-Mailer:                     {emayili}-0.9.5
 #> MIME-Version:                 1.0
 print(msg, details = TRUE)
-#> Date:                         Fri, 01 Jan 2027 07:16:37 GMT
+#> Date:                         Fri, 01 Jan 2027 07:22:44 GMT
 #> X-Mailer:                     {emayili}-0.9.5
 #> MIME-Version:                 1.0
 #> Content-Type:                 text/plain; 
@@ -47,7 +47,7 @@ print(msg, details = TRUE)
 
 options(envelope_details = TRUE)
 print(msg)
-#> Date:                         Fri, 01 Jan 2027 07:16:37 GMT
+#> Date:                         Fri, 01 Jan 2027 07:22:44 GMT
 #> X-Mailer:                     {emayili}-0.9.5
 #> MIME-Version:                 1.0
 ```
