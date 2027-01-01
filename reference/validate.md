@@ -30,6 +30,6 @@ validate("cran-sysadmin@r-project.org")
 #> [1] TRUE
 # An invalid address.
 validate("help@this-domain-does-not-exist.com")
-#> WARN    [2027-01-01 07:22:48.015228] * Email address doesn't have a valid domain.
+#> WARN    [2027-01-01 07:29:02.655961] * Email address doesn't have a valid domain.
 #> [1] FALSE
 ```
