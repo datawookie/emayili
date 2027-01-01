@@ -24,7 +24,8 @@ references(msg, msgid, subject_prefix = "Re: ")
 - subject_prefix:
 
   Prefix to add to subject. If specified will be prepended onto the
-  `Subject` field. Set to `NULL` if not required.
+  `Subject` field. Set to `NULL` if not required. The prefix and
+  existing subject are treated as literal text.
 
 ## Value
 

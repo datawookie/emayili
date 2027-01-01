@@ -1,5 +1,19 @@
 # Changelog
 
+## emayili 0.9.5
+
+- Prevent
+  [`inreplyto()`](https://datawookie.github.io/emayili/reference/response.md)
+  and
+  [`references()`](https://datawookie.github.io/emayili/reference/response.md)
+  from interpolating an existing subject a second time.
+- Reject line breaks in header values when formatting mail, preventing
+  header injection.
+- Keep braces in error messages as literal text.
+
+Thanks to F1Security Team HLML (<samdo@f1security.co.kr>) for reporting
+these issues via email.
+
 ## emayili 0.9.4
 
 CRAN release: 2026-12-03
@@ -20,7 +34,7 @@ CRAN release: 2025-02-07
   these either with or without an attachment):
   - text
   - HTML and
-  - text and HTML (`multipart/alternative`). .
+  - text and HTML (`multipart/alternative`).
 
 ## emayili 0.9.2
 

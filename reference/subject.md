@@ -62,6 +62,8 @@ A message object or the subject of the message object (if `subject` is
 
 The `prefix` and `suffix` can be used to add extra [subject
 abbreviations](https://en.wikipedia.org/wiki/List_of_email_subject_abbreviations).
+With `interpolate = TRUE`, expressions in the subject are evaluated as R
+code. Use `interpolate = FALSE` for subject text received from others.
 
 ## See also
 

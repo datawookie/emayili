@@ -25,13 +25,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/datawookie/emayili/blob/master/DESCRIPTION)
 
-Collier AB (2026). *emayili: Send Email Messages*. R package version
-0.9.4, <https://datawookie.github.io/emayili/>.
+Collier AB (2027). *emayili: Send Email Messages*. R package version
+0.9.5, <https://datawookie.github.io/emayili/>.
 
     @Manual{,
       title = {emayili: Send Email Messages},
       author = {Andrew B. Collier},
-      year = {2026},
-      note = {R package version 0.9.4},
+      year = {2027},
+      note = {R package version 0.9.5},
       url = {https://datawookie.github.io/emayili/},
     }
