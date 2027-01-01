@@ -214,8 +214,7 @@ smtp_url <- function(host, port, protocol = NA, helo = NA) {
 
 # nolint start
 stop <- function(..., call. = FALSE, domain = NULL) {
-  txt <- glue::glue(...)
-  base::stop(txt, call. = call., domain = domain)
+  base::stop(..., call. = call., domain = domain)
 }
 # nolint end
 

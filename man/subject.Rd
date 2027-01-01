@@ -42,6 +42,8 @@ Add or query subject of message.
 The \code{prefix} and \code{suffix} can be used to add extra
 \href{https://en.wikipedia.org/wiki/List_of_email_subject_abbreviations}{subject
 abbreviations}.
+With \code{interpolate = TRUE}, expressions in the subject are evaluated as R
+code. Use \code{interpolate = FALSE} for subject text received from others.
 }
 \examples{
 # Create a message and set the subject

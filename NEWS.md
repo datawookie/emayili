@@ -1,3 +1,11 @@
+# emayili 0.9.5
+
+* Prevent `inreplyto()` and `references()` from interpolating an existing subject a second time.
+* Reject line breaks in header values when formatting mail, preventing header injection.
+* Keep braces in error messages as literal text.
+
+Thanks to F1Security Team HLML (samdo@f1security.co.kr) for reporting these issues via email.
+
 # emayili 0.9.4
 
 * Updated documentation URLs, excluded roxygen templates from source builds, and declared the repository for the optional `gpg` dependency.
@@ -10,7 +18,6 @@
   - text
   - HTML and
   - text and HTML (`multipart/alternative`).
-  .
 
 # emayili 0.9.2
 

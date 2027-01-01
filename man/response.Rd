@@ -17,7 +17,8 @@ references(msg, msgid, subject_prefix = "Re: ")
 field from another message.}
 
 \item{subject_prefix}{Prefix to add to subject. If specified will be prepended
-onto the \code{Subject} field. Set to \code{NULL} if not required.}
+onto the \code{Subject} field. Set to \code{NULL} if not required. The prefix
+and existing subject are treated as literal text.}
 }
 \value{
 A message object.

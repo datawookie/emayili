@@ -11,6 +11,13 @@ header <- function(name,
   )
 }
 
+check_header_value <- function(value) {
+  if (any(grepl("[\r\n]", value))) {
+    stop("Header values must not contain CR or LF.")
+  }
+  value
+}
+
 #' Create formatted header.
 #'
 #' Accepts a header object and formats it as a header field.
@@ -24,6 +31,7 @@ header <- function(name,
 as.character.header <- function(x, width = 30, ...) {
   FORMAT <- glue("%-{width}s")
   INDENT <- strrep(" ", width)
+  check_header_value(as.character(x$values, encode = FALSE))
 
   paste0(
     sprintf(

@@ -130,6 +130,8 @@ sender <- recipient("Sender", TRUE)
 #' The `prefix` and `suffix` can be used to add extra
 #' \href{https://en.wikipedia.org/wiki/List_of_email_subject_abbreviations}{subject
 #' abbreviations}.
+#' With `interpolate = TRUE`, expressions in the subject are evaluated as R
+#' code. Use `interpolate = FALSE` for subject text received from others.
 #'
 #' @inheritParams text
 #' @param msg A message object.
@@ -205,7 +207,8 @@ id <- function(msg, id) {
 #' @param msgid A message ID. This would be the contents of the \code{Message-ID}
 #'   field from another message.
 #' @param subject_prefix Prefix to add to subject. If specified will be prepended
-#'   onto the \code{Subject} field. Set to `NULL` if not required.
+#'   onto the \code{Subject} field. Set to `NULL` if not required. The prefix
+#'   and existing subject are treated as literal text.
 #' @return A message object.
 NULL
 
@@ -220,7 +223,7 @@ NULL
 inreplyto <- function(msg, msgid, subject_prefix = "Re: ") {
   msg <- msg %>%
     header_set("In-Reply-To", wrap_angle_brackets(msgid), append = FALSE) %>%
-    subject(paste0(subject_prefix, subject(msg)))
+    subject(paste0(subject_prefix, subject(msg)), interpolate = FALSE)
   if (get_option_invisible()) invisible(msg) else msg # nocov
 }
 
@@ -244,7 +247,7 @@ references <- function(msg, msgid, subject_prefix = "Re: ") {
       paste(wrap_angle_brackets(msgid), collapse = " "),
       append = FALSE
     ) %>%
-    subject(paste0(subject_prefix, subject(msg)))
+    subject(paste0(subject_prefix, subject(msg)), interpolate = FALSE)
   if (get_option_invisible()) invisible(msg) else msg # nocov
 }
 

@@ -33,6 +33,7 @@ encodable <- function(text) {
 as.character.encodable <- function(x, encode = FALSE, ...) {
   # Just keep the underlying text.
   x <- unclass(x)
+  check_header_value(x)
 
   ifelse(
     is.na(x),
